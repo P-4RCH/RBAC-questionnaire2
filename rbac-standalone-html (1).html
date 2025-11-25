@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBAC Discovery Questionnaire - Telecom Organization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Lucide icons as inline SVG components
+        const ChevronDown = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        );
+
+        const ChevronRight = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        );
+
+        const Shield = ({ className }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        );
+
+        const FileText = ({ className }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+        );
+
+        const Building2 = ({ className }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 21h18"></path>
+                <path d="M9 8h1"></path>
+                <path d="M9 12h1"></path>
+                <path d="M9 16h1"></path>
+                <path d="M14 8h1"></path>
+                <path d="M14 12h1"></path>
+                <path d="M14 16h1"></path>
+                <path d="M6 3v18"></path>
+                <path d="M18 3v18"></path>
+                <path d="M6 3h12"></path>
+            </svg>
+        );
+
+        const Users = ({ className }) => (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        );
+
+        const RBACQuestionnaire = () => {
+            const [expandedSections, setExpandedSections] = useState({});
+
+            const toggleSection = (section) => {
+                setExpandedSections(prev => ({
+                    ...prev,
+                    [section]: !prev[section]
+                }));
+            };
+
+            const sections = [
+                {
+                    id: 'header',
+                    title: 'Document Information',
+                    icon: FileText,
+                    questions: [
+                        { id: 'dept', label: 'Department Name', type: 'text', placeholder: 'e.g., Network Operations, Customer Service' },
+                        { id: 'interviewer', label: 'Interviewer Name', type: 'text' },
+                        { id: 'interviewee', label: 'Interviewee Name & Title', type: 'text' },
+                        { id: 'date', label: 'Interview Date', type: 'date' },
+                        { id: 'version', label: 'Document Version', type: 'text', placeholder: 'v1.0' }
+                    ]
+                },
+                {
+                    id: 'dept_overview',
+                    title: 'Section 1: Department Overview',
+                    icon: Building2,
+                    questions: [
+                        { 
+                            id: 'dept_function', 
+                            label: '1.1 What are the primary functions and responsibilities of your department?', 
+                            type: 'textarea',
+                            hint: 'Describe core business processes, services provided, and organizational objectives'
+                        },
+                        { 
+                            id: 'dept_structure', 
+                            label: '1.2 Describe the organizational structure of your department', 
+                            type: 'textarea',
+                            hint: 'Include teams, sub-units, reporting lines, and headcount'
+                        },
+                        { 
+                            id: 'business_systems', 
+                            label: '1.3 List all business systems and applications used by your department', 
+                            type: 'textarea',
+                            hint: 'Include: CRM, BSS, OSS, billing systems, network management tools, etc.'
+                        },
+                        { 
+                            id: 'external_systems', 
+                            label: '1.4 Do you interact with external systems or third-party applications?', 
+                            type: 'textarea',
+                            hint: 'Specify vendor systems, partner portals, regulatory platforms'
+                        }
+                    ]
+                },
+                {
+                    id: 'roles_functions',
+                    title: 'Section 2: Role Identification & Functional Groups',
+                    icon: Users,
+                    questions: [
+                        { 
+                            id: 'job_roles', 
+                            label: '2.1 What are the distinct job roles within your department?', 
+                            type: 'textarea',
+                            hint: 'List all unique job titles/positions (e.g., Network Engineer, Customer Service Rep, Billing Analyst)'
+                        },
+                        { 
+                            id: 'role_responsibilities', 
+                            label: '2.2 For each role, describe the key responsibilities and tasks', 
+                            type: 'textarea',
+                            hint: 'Detail what each role does on a day-to-day basis'
+                        },
+                        { 
+                            id: 'functional_groups', 
+                            label: '2.3 Can roles be grouped into functional categories?', 
+                            type: 'textarea',
+                            hint: 'e.g., Technical Operations, Customer Care, Revenue Assurance, Field Services'
+                        },
+                        { 
+                            id: 'temporary_roles', 
+                            label: '2.4 Are there temporary, contract, or seasonal roles?', 
+                            type: 'textarea',
+                            hint: 'Include contractors, consultants, project-based roles'
+                        },
+                        { 
+                            id: 'role_volume', 
+                            label: '2.5 How many users are in each role?', 
+                            type: 'textarea',
+                            hint: 'Provide approximate headcount per role'
+                        }
+                    ]
+                },
+                {
+                    id: 'access_permissions',
+                    title: 'Section 3: Access Requirements & Permissions',
+                    icon: Shield,
+                    questions: [
+                        { 
+                            id: 'system_access', 
+                            label: '3.1 What systems does each role need access to?', 
+                            type: 'textarea',
+                            hint: 'Map roles to systems/applications'
+                        },
+                        { 
+                            id: 'access_level', 
+                            label: '3.2 What level of access is required? (Read, Write, Modify, Delete, Admin)', 
+                            type: 'textarea',
+                            hint: 'Specify granular permissions for each role per system'
+                        },
+                        { 
+                            id: 'data_access', 
+                            label: '3.3 What type of data does each role access?', 
+                            type: 'textarea',
+                            hint: 'e.g., Customer PII, network configurations, billing records, performance metrics'
+                        },
+                        { 
+                            id: 'sensitive_data', 
+                            label: '3.4 Does any role access sensitive or regulated data?', 
+                            type: 'textarea',
+                            hint: 'PII, financial data, GDPR/PCI-DSS regulated data, lawful intercept'
+                        },
+                        { 
+                            id: 'special_permissions', 
+                            label: '3.5 Are there any special/elevated permissions required?', 
+                            type: 'textarea',
+                            hint: 'Administrative rights, privileged access, emergency access'
+                        },
+                        { 
+                            id: 'restrictions', 
+                            label: '3.6 Are there any access restrictions or segregation of duties?', 
+                            type: 'textarea',
+                            hint: 'SoD conflicts, regulatory requirements, data compartmentalization'
+                        }
+                    ]
+                },
+                {
+                    id: 'workflows',
+                    title: 'Section 4: Business Workflows & Processes',
+                    icon: FileText,
+                    questions: [
+                        { 
+                            id: 'critical_workflows', 
+                            label: '4.1 Describe critical business workflows in your department', 
+                            type: 'textarea',
+                            hint: 'End-to-end processes that require specific access patterns'
+                        },
+                        { 
+                            id: 'approval_workflows', 
+                            label: '4.2 What approval workflows exist? (e.g., order approvals, config changes)', 
+                            type: 'textarea',
+                            hint: 'Include approvers, escalation paths, thresholds'
+                        },
+                        { 
+                            id: 'cross_dept', 
+                            label: '4.3 Are there cross-departmental workflows?', 
+                            type: 'textarea',
+                            hint: 'Processes involving multiple departments and their access needs'
+                        },
+                        { 
+                            id: 'exceptions', 
+                            label: '4.4 Are there exception processes or emergency access scenarios?', 
+                            type: 'textarea',
+                            hint: 'Break-glass procedures, incident response, business continuity'
+                        }
+                    ]
+                },
+                {
+                    id: 'attributes',
+                    title: 'Section 5: Role Attributes & Context',
+                    icon: Users,
+                    questions: [
+                        { 
+                            id: 'location', 
+                            label: '5.1 Does access vary by location? (e.g., regional offices, data centers)', 
+                            type: 'textarea',
+                            hint: 'Geographic restrictions, site-specific access'
+                        },
+                        { 
+                            id: 'time_based', 
+                            label: '5.2 Are there time-based access requirements?', 
+                            type: 'textarea',
+                            hint: 'Business hours restrictions, shift-based access, scheduled maintenance windows'
+                        },
+                        { 
+                            id: 'cost_center', 
+                            label: '5.3 Do roles align with specific cost centers or business units?', 
+                            type: 'textarea',
+                            hint: 'Financial attribution, chargeback models'
+                        },
+                        { 
+                            id: 'seniority', 
+                            label: '5.4 Does access vary by seniority level?', 
+                            type: 'textarea',
+                            hint: 'Junior vs Senior roles, management levels'
+                        },
+                        { 
+                            id: 'attributes', 
+                            label: '5.5 What other attributes define access? (project, customer segment, product line)', 
+                            type: 'textarea',
+                            hint: 'Any contextual factors that influence permissions'
+                        }
+                    ]
+                },
+                {
+                    id: 'lifecycle',
+                    title: 'Section 6: User Lifecycle & Role Changes',
+                    icon: Users,
+                    questions: [
+                        { 
+                            id: 'onboarding', 
+                            label: '6.1 Describe the user onboarding process', 
+                            type: 'textarea',
+                            hint: 'How new hires receive access, timeline, approvers'
+                        },
+                        { 
+                            id: 'role_changes', 
+                            label: '6.2 How often do users change roles or responsibilities?', 
+                            type: 'textarea',
+                            hint: 'Promotions, lateral moves, project assignments'
+                        },
+                        { 
+                            id: 'offboarding', 
+                            label: '6.3 Describe the offboarding process', 
+                            type: 'textarea',
+                            hint: 'Access revocation procedures, timeline, data retention'
+                        },
+                        { 
+                            id: 'reviews', 
+                            label: '6.4 How frequently are access rights reviewed?', 
+                            type: 'textarea',
+                            hint: 'Recertification cycles, audit processes'
+                        }
+                    ]
+                },
+                {
+                    id: 'current_state',
+                    title: 'Section 7: Current State Assessment',
+                    icon: FileText,
+                    questions: [
+                        { 
+                            id: 'current_model', 
+                            label: '7.1 How is access currently managed in your department?', 
+                            type: 'textarea',
+                            hint: 'Manual processes, AD groups, application-specific roles'
+                        },
+                        { 
+                            id: 'pain_points', 
+                            label: '7.2 What are the current pain points with access management?', 
+                            type: 'textarea',
+                            hint: 'Delays, errors, access creep, audit findings'
+                        },
+                        { 
+                            id: 'local_roles', 
+                            label: '7.3 Do applications have their own role structures?', 
+                            type: 'textarea',
+                            hint: 'Application-specific roles that need mapping to enterprise roles'
+                        },
+                        { 
+                            id: 'documentation', 
+                            label: '7.4 Is there existing documentation on roles and access?', 
+                            type: 'textarea',
+                            hint: 'SOPs, role descriptions, access matrices'
+                        }
+                    ]
+                },
+                {
+                    id: 'compliance',
+                    title: 'Section 8: Compliance & Security',
+                    icon: Shield,
+                    questions: [
+                        { 
+                            id: 'regulations', 
+                            label: '8.1 What regulatory requirements apply to your department?', 
+                            type: 'textarea',
+                            hint: 'GDPR, PCI-DSS, SOX, industry-specific regulations, data protection laws'
+                        },
+                        { 
+                            id: 'audit_reqs', 
+                            label: '8.2 What are the audit and reporting requirements?', 
+                            type: 'textarea',
+                            hint: 'Frequency, scope, evidence required'
+                        },
+                        { 
+                            id: 'sod_requirements', 
+                            label: '8.3 Are there specific Segregation of Duties (SoD) requirements?', 
+                            type: 'textarea',
+                            hint: 'Conflicting functions that must be separated'
+                        },
+                        { 
+                            id: 'security_incidents', 
+                            label: '8.4 Have there been security incidents related to access?', 
+                            type: 'textarea',
+                            hint: 'Unauthorized access, data breaches, audit findings'
+                        }
+                    ]
+                },
+                {
+                    id: 'future_state',
+                    title: 'Section 9: Future State & Requirements',
+                    icon: Building2,
+                    questions: [
+                        { 
+                            id: 'changes', 
+                            label: '9.1 Are there planned organizational changes?', 
+                            type: 'textarea',
+                            hint: 'Restructuring, new systems, business expansion'
+                        },
+                        { 
+                            id: 'new_systems', 
+                            label: '9.2 Are new systems or applications being implemented?', 
+                            type: 'textarea',
+                            hint: 'Planned technology changes affecting access'
+                        },
+                        { 
+                            id: 'expectations', 
+                            label: '9.3 What are your expectations from a centralized RBAC model?', 
+                            type: 'textarea',
+                            hint: 'Benefits sought, concerns, success criteria'
+                        },
+                        { 
+                            id: 'concerns', 
+                            label: '9.4 Are there any concerns about standardizing roles?', 
+                            type: 'textarea',
+                            hint: 'Department-specific needs, flexibility requirements'
+                        }
+                    ]
+                },
+                {
+                    id: 'additional',
+                    title: 'Section 10: Additional Information',
+                    icon: FileText,
+                    questions: [
+                        { 
+                            id: 'comments', 
+                            label: '10.1 Additional comments or considerations', 
+                            type: 'textarea',
+                            hint: 'Any other relevant information not covered above'
+                        },
+                        { 
+                            id: 'contacts', 
+                            label: '10.2 Key stakeholders and subject matter experts', 
+                            type: 'textarea',
+                            hint: 'Names, roles, contact information for follow-up'
+                        },
+                        { 
+                            id: 'documents', 
+                            label: '10.3 Supporting documents to be provided', 
+                            type: 'textarea',
+                            hint: 'Org charts, process flows, existing role documentation, system diagrams'
+                        }
+                    ]
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-8">
+                    <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
+                        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-8 text-white">
+                            <div className="flex items-center gap-3 mb-4">
+                                <Shield className="w-12 h-12" />
+                                <div>
+                                    <h1 className="text-3xl font-bold">RBAC Discovery Questionnaire</h1>
+                                    <p className="text-blue-100 mt-1">Role-Based Access Control | Telecom Organization</p>
+                                </div>
+                            </div>
+                            <div className="bg-blue-700 bg-opacity-50 rounded-lg p-4 mt-4">
+                                <p className="text-sm leading-relaxed">
+                                    <strong>Purpose:</strong> This questionnaire is designed to gather comprehensive information about roles, 
+                                    responsibilities, and access requirements across departments to develop a standardized, organization-wide RBAC framework.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="bg-amber-50 border-l-4 border-amber-400 p-6 m-6">
+                            <h3 className="font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <FileText className="w-5 h-5" />
+                                Instructions for Completion
+                            </h3>
+                            <ul className="text-sm text-amber-800 space-y-1 list-disc list-inside">
+                                <li>Complete all sections thoroughly and provide specific examples where possible</li>
+                                <li>Involve relevant stakeholders (managers, system owners, security team) in responses</li>
+                                <li>Attach supporting documentation (org charts, process flows, existing role matrices)</li>
+                                <li>Schedule follow-up sessions if needed for clarification or deep-dive discussions</li>
+                                <li>Submit completed questionnaire to IAM Standards Team within 2 weeks of interview</li>
+                            </ul>
+                        </div>
+
+                        <div className="p-6 space-y-4">
+                            {sections.map((section) => {
+                                const Icon = section.icon;
+                                const isExpanded = expandedSections[section.id];
+                                
+                                return (
+                                    <div key={section.id} className="border rounded-lg overflow-hidden">
+                                        <button
+                                            onClick={() => toggleSection(section.id)}
+                                            className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors"
+                                        >
+                                            <div className="flex items-center gap-3">
+                                                <Icon className="w-6 h-6 text-indigo-600" />
+                                                <h2 className="text-lg font-semibold text-gray-800">{section.title}</h2>
+                                            </div>
+                                            {isExpanded ? <ChevronDown /> : <ChevronRight />}
+                                        </button>
+                                        
+                                        {isExpanded && (
+                                            <div className="p-6 bg-white space-y-6">
+                                                {section.questions.map((question) => (
+                                                    <div key={question.id} className="space-y-2">
+                                                        <label className="block font-medium text-gray-700">
+                                                            {question.label}
+                                                        </label>
+                                                        {question.hint && (
+                                                            <p className="text-sm text-gray-500 italic">{question.hint}</p>
+                                                        )}
+                                                        {question.type === 'textarea' ? (
+                                                            <textarea
+                                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-y min-h-32"
+                                                                placeholder={question.placeholder || 'Enter your response...'}
+                                                            />
+                                                        ) : (
+                                                            <input
+                                                                type={question.type}
+                                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                                                placeholder={question.placeholder || ''}
+                                                            />
+                                                        )}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        <div className="bg-gray-50 p-6 border-t">
+                            <div className="space-y-3">
+                                <div className="flex items-center gap-4">
+                                    <label className="font-medium text-gray-700 min-w-32">Reviewer Name:</label>
+                                    <input type="text" className="flex-1 px-3 py-2 border border-gray-300 rounded-lg" />
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <label className="font-medium text-gray-700 min-w-32">Review Date:</label>
+                                    <input type="date" className="flex-1 px-3 py-2 border border-gray-300 rounded-lg" />
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <label className="font-medium text-gray-700 min-w-32">Approval Status:</label>
+                                    <select className="flex-1 px-3 py-2 border border-gray-300 rounded-lg">
+                                        <option>Pending Review</option>
+                                        <option>Approved</option>
+                                        <option>Requires Revision</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-6 pt-6 border-t text-center text-sm text-gray-600">
+                                <p><strong>IAM Standards Team</strong> | Enterprise Security & Identity Management</p>
+                                <p className="mt-1">For questions or assistance, contact: iam-standards@telecom-org.com</p>
+                                <p className="mt-3 text-xs text-gray-500">Document Classification: Internal Use Only | Version 1.0 | November 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<RBACQuestionnaire />, document.getElementById('root'));
+    </script>
+</body>
+</html>
